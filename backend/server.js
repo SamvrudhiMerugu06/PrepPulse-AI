@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const axios = require("axios");
+const path = require("path");
 require("dotenv").config();
 
 const app = express();
@@ -11,7 +12,7 @@ app.use(express.json());
 const API_KEY = process.env.OPENROUTER_API_KEY;
 const URL = "https://openrouter.ai/api/v1/chat/completions";
 
-app.get("/", (req, res) => {
+app.get("/health", (req, res) => {
     res.send("PrepPulse AI Backend Running 🚀");
 });
 
@@ -52,7 +53,6 @@ Return only the questions as plain text.
         res.status(500).json({ error: "Question generation failed" });
     }
 });
-
 
 // ==========================
 // EVALUATE ANSWER
@@ -194,7 +194,6 @@ Return ONLY valid JSON:
 
         const finalReport = JSON.parse(aiResponse);
 
-        // fallback if AI misses technicalDepth
         if (finalReport.technicalDepth === undefined) {
             finalReport.technicalDepth = finalReport.overallScore;
         }
@@ -213,6 +212,20 @@ Return ONLY valid JSON:
     }
 });
 
-app.listen(5000, () => {
-    console.log("Server running on port 5000");
+// ==========================
+// SERVE FRONTEND
+// ==========================
+app.use(express.static(path.join(__dirname, "../frontend")));
+
+app.use((req, res) => {
+    res.sendFile(path.join(__dirname, "../frontend/index.html"));
+});
+
+// ==========================
+// START SERVER
+// ==========================
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
