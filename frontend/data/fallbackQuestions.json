@@ -1,0 +1,26 @@
+{
+  "Frontend Developer": [
+  "Explain closures.",
+  "What is hoisting?",
+  "Difference between var and let?",
+  "What is event delegation?",
+  "What is DOM?",
+  "What is localStorage?",
+  "What is Flexbox?",
+  "Difference between Grid and Flexbox?"
+],
+  "Backend Developer": [
+    "What is middleware in Express?",
+    "Explain REST APIs.",
+    "What is JWT authentication?",
+    "What is SQL normalization?",
+    "How do you handle errors in Node.js?"
+  ],
+  "Full Stack Developer": [
+    "Explain client-server architecture.",
+    "What is API integration?",
+    "How does authentication work?",
+    "Explain CRUD operations.",
+    "How do frontend and backend communicate?"
+  ]
+}

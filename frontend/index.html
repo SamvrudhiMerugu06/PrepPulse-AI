@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepPulse AI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <img src="assets/logo.png" alt="PrepPulse Logo" class="logo">
+
+            <div>
+                <h1>PrepPulse AI</h1>
+                <p>Prepare smarter. Perform better.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Resume Upload -->
+        <section class="card">
+            <h2>Upload Your Resume</h2>
+            <input type="file" id="resumeUpload" accept=".pdf">
+        </section>
+
+        <!-- Role Selection -->
+        <section class="card">
+            <h2>Select Role</h2>
+            <select id="roleSelect">
+                <option value="">Select Role</option>
+            </select>
+        </section>
+
+        <!-- Company Selection -->
+        <section class="card">
+            <h2>Select Company</h2>
+            <select id="companySelect">
+                <option value="">Select Company</option>
+            </select>
+        </section>
+
+        <!-- Start Button -->
+        <section class="card center">
+            <button id="startBtn">Start Interview</button>
+        </section>
+
+        <!-- Interview Section -->
+        <section id="interviewSection" class="card hidden">
+
+            <!-- Top Info -->
+            <div class="top-bar">
+                <div id="timer">60s</div>
+                <div id="progress">Question 1 / 5</div>
+            </div>
+
+            <!-- Question -->
+            <div id="questionBox">
+                Your question will appear here...
+            </div>
+
+            <!-- Answer -->
+            <textarea id="answerBox" placeholder="Write your answer here..."></textarea>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button id="voiceBtn">🎤 Voice Input</button>
+                <button id="submitBtn">Submit</button>
+            </div>
+
+        </section>
+
+        <!-- Report Section -->
+       <section id="reportSection" class="card hidden">
+    <h2>Final Report</h2>
+    <div id="reportBox"></div>
+    <canvas id="performanceChart"></canvas>
+    <button id="downloadPdfBtn">Download PDF</button>
+</section>
+
+    </main>
+
+    <!-- JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+<script src="js/config.js"></script>
+<script src="js/resume.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/emotions.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="js/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
